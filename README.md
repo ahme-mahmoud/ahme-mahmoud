@@ -4,14 +4,14 @@
   <img src="./metrics.overview.svg" alt="GitHub Overview" width="100%" />
 </p>
 
-<p align="center">
-  <img src="./metrics.streak.svg" alt="Streak" width="100%" />
-</p>
-
 <h2 align="center">Contribution Activity</h2>
 
 <p align="center">
   <img src="./metrics.calendar.svg" alt="Contribution Calendar" width="100%" />
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ahme-mahmoud/ahme-mahmoud/output/github-snake-dark.svg" alt="Snake" width="100%" />
 </p>
 
 <h2 align="center">Connect With Me</h2>
