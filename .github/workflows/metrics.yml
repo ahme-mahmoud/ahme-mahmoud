@@ -1,0 +1,61 @@
+name: Metrics
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/metrics.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  github-metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Overview and languages
+        uses: lowlighter/metrics@latest
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: ahme-mahmoud
+          committer_branch: main
+          template: classic
+          filename: metrics.overview.svg
+          base: header, activity, community, repositories, metadata
+          config_timezone: Africa/Cairo
+          config_display: large
+          plugin_languages: yes
+          plugin_languages_sections: most-used
+          plugin_languages_details: bytes-size, percentage
+          plugin_languages_limit: 8
+          plugin_languages_threshold: 0%
+
+      - name: Streak
+        uses: lowlighter/metrics@latest
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: ahme-mahmoud
+          committer_branch: main
+          template: classic
+          filename: metrics.streak.svg
+          base: ""
+          config_timezone: Africa/Cairo
+          plugin_streak: yes
+          plugin_streak_days: 365
+          plugin_streak_limit: 100
+
+      - name: Calendar
+        uses: lowlighter/metrics@latest
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: ahme-mahmoud
+          committer_branch: main
+          template: classic
+          filename: metrics.calendar.svg
+          base: ""
+          config_timezone: Africa/Cairo
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
